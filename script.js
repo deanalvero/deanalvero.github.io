@@ -187,7 +187,7 @@
       button.setAttribute('aria-pressed', String(selected));
     });
 
-    appCount.textContent = `${compatibleApps.length} APPS`;
+    appCount.textContent = `${compatibleApps.length} apps`;
     appGrid.setAttribute('aria-label', `${isAndroid ? 'Android' : 'iOS'}-compatible projects`);
     appGrid.replaceChildren();
 
@@ -209,7 +209,7 @@
   function updateStatusWidgets() {
     const now = new Date();
     const androidTime = new Intl.DateTimeFormat('en-CA', { hour: 'numeric', minute: '2-digit', hour12: false }).format(now);
-    const iosTime = new Intl.DateTimeFormat('en-CA', { hour: 'numeric', minute: '2-digit', hour12: true }).format(now);
+    const iosTime = new Intl.DateTimeFormat('en-CA', { hour: 'numeric', minute: '2-digit', hour12: true }).format(now).replace(/\s*[ap]\.?\s?m\.?/i, '');
     document.getElementById('android-clock').textContent = androidTime;
     document.getElementById('ios-clock').textContent = iosTime;
     document.querySelector('.android-widget-time').textContent = androidTime;
@@ -218,7 +218,7 @@
     const day = new Intl.DateTimeFormat('en-CA', { day: 'numeric' }).format(now);
     const month = new Intl.DateTimeFormat('en-CA', { month: 'long' }).format(now);
     const year = now.getFullYear();
-    document.getElementById('android-date').textContent = `${weekday}, ${month} ${day}`.toUpperCase();
+    document.getElementById('android-date').textContent = `${weekday}, ${month} ${day}`;
     document.getElementById('ios-weekday').textContent = weekday.toUpperCase();
     document.getElementById('ios-day-number').textContent = day;
     document.getElementById('ios-month-year').textContent = `${month} ${year}`.toUpperCase();

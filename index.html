@@ -19,16 +19,6 @@
 </head>
 <body>
   <main class="site-shell" id="top">
-    <header class="intro-header">
-      <div class="identity">
-        <h1>Dean Vernon Alvero</h1>
-        <p class="role">Software Engineer</p>
-        <p class="location"><span class="location-mark" aria-hidden="true"></span>Toronto, Canada</p>
-      </div>
-      <a class="connect-button" href="https://www.linkedin.com/in/deanalvero" target="_blank" rel="noreferrer">
-        Let’s connect <span aria-hidden="true">↗</span>
-      </a>
-    </header>
 
     <section class="explorer" aria-label="Android and iOS app portfolio">
       <div class="platform-switch-wrap">
@@ -53,6 +43,8 @@
         <div class="device-shell">
           <span class="device-side-button device-side-button-one" aria-hidden="true"></span>
           <span class="device-side-button device-side-button-two" aria-hidden="true"></span>
+          <span class="device-side-button device-side-button-three" aria-hidden="true"></span>
+          <span class="device-side-button device-side-button-four" aria-hidden="true"></span>
           <div class="device-screen">
             <div class="device-wallpaper-orb orb-one" aria-hidden="true"></div>
             <div class="device-wallpaper-orb orb-two" aria-hidden="true"></div>
@@ -73,34 +65,44 @@
             <div class="ios-statusbar platform-statusbar" aria-hidden="true">
               <span class="status-time" id="ios-clock">9:41</span>
               <span class="status-right">
-                <svg class="ios-cellular" viewBox="0 0 18 14"><path d="M1 12V9.5h3V12H1Zm4 0V6.5h3V12H5Zm4 0V3.5h3V12H9Zm4 0V1h3v11h-3Z" fill="currentColor"/></svg>
-                <svg viewBox="0 0 20 14"><path d="M1 4.6C6.2.1 13.8.1 19 4.6L10 13 1 4.6Z" fill="currentColor"/></svg>
-                <span class="battery"><i></i></span>
+                <svg viewBox="0 0 20 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 5.2a11 11 0 0 1 16 0"/><path d="M5 8.6a6.6 6.6 0 0 1 10 0"/><circle cx="10" cy="12.2" r="1.3" fill="currentColor" stroke="none"/></svg>
               </span>
             </div>
 
             <div class="device-screen-content">
               <div class="android-widgets platform-widgets" aria-label="Android home screen widgets">
+                <div class="android-info-widget profile-widget">
+                  <h1 class="profile-name">Dean Vernon Alvero</h1>
+                  <p class="profile-role">Software Engineer</p>
+                  <p class="profile-location"><span class="location-mark" aria-hidden="true"></span>Toronto, Canada</p>
+                  <a class="profile-connect" href="https://www.linkedin.com/in/deanalvero" target="_blank" rel="noreferrer">Let’s connect <span aria-hidden="true">↗</span></a>
+                </div>
                 <div class="android-clock-widget">
                   <span class="widget-kicker" id="android-date">MONDAY, DECEMBER 7</span>
                   <strong class="android-widget-time">9:41</strong>
                   <span class="widget-caption">Good afternoon, Dean</span>
                 </div>
                 <div class="android-info-widget skill-widget">
-                  <span class="widget-kicker">ANDROID TOOLKIT</span>
+                  <span class="widget-kicker">Android toolkit</span>
                   <strong>Kotlin · Java</strong>
                   <span class="widget-caption">Jetpack Compose · MVVM · Coroutines · Flows · Gradle · Kotlin Multiplatform · Compose Multiplatform</span>
                 </div>
               </div>
 
               <div class="ios-widgets platform-widgets" aria-label="iOS home screen widgets">
+                <div class="ios-info-widget liquid-glass profile-widget">
+                  <h1 class="profile-name">Dean Vernon Alvero</h1>
+                  <p class="profile-role">Software Engineer</p>
+                  <p class="profile-location"><span class="location-mark" aria-hidden="true"></span>Toronto, Canada</p>
+                  <a class="profile-connect" href="https://www.linkedin.com/in/deanalvero" target="_blank" rel="noreferrer">Let’s connect <span aria-hidden="true">↗</span></a>
+                </div>
                 <div class="ios-date-widget liquid-glass">
                   <span class="ios-widget-day" id="ios-weekday">MONDAY</span>
                   <strong id="ios-day-number">7</strong>
                   <span id="ios-month-year">DECEMBER 2026</span>
                 </div>
                 <div class="ios-info-widget liquid-glass skill-widget">
-                  <span class="ios-widget-kicker">IOS TOOLKIT</span>
+                  <span class="ios-widget-kicker">iOS toolkit</span>
                   <strong>Swift · Objective-C</strong>
                   <span>SwiftUI · MVVM · Kotlin Multiplatform · Compose Multiplatform</span>
                 </div>
@@ -109,12 +111,17 @@
               <div class="home-app-area" id="app-grid-panel">
                 <div class="home-app-heading">
                   <span id="screen-heading">Your apps</span>
-                  <span class="app-count" id="device-app-count">9 APPS</span>
+                  <span class="app-count" id="device-app-count">9 apps</span>
                 </div>
                 <div class="app-grid" id="platform-app-grid" aria-label="Android-compatible projects"></div>
                 <p class="screen-hint">Tap an app to explore <span aria-hidden="true">↗</span></p>
               </div>
               <div class="app-detail-panel" id="app-detail-panel" hidden></div>
+              <nav class="ios-dock liquid-glass" aria-label="Dock">
+                <a href="https://github.com/deanalvero" target="_blank" rel="noreferrer" aria-label="GitHub profile">GH</a>
+                <a href="https://www.linkedin.com/in/deanalvero" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">in</a>
+              </nav>
+              <div class="android-search" aria-hidden="true"><b>G</b><span>Search apps and the web</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg></i></div>
             </div>
             <div class="device-home-indicator" aria-hidden="true"></div>
           </div>
