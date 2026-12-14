@@ -3,138 +3,135 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#090d18" />
+  <meta name="theme-color" content="#090b12" />
   <meta name="description" content="Dean Vernon Alvero — Software Engineer in Toronto, Canada. Explore Android and iOS libraries and apps." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Dean Vernon Alvero — Software Engineer" />
   <meta property="og:description" content="Explore Dean's Android and iOS libraries and apps in an interactive device showcase." />
   <meta property="og:url" content="https://deanalvero.github.io/" />
   <title>Dean Vernon Alvero — Software Engineer</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%237c8cff'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='25' font-weight='700' fill='white'%3EDA%3C/text%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/icons/remote.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="assets/wings.webp" />
   <link rel="stylesheet" href="styles.css" />
   <script src="script.js" defer></script>
 </head>
 <body>
-  <main class="site-shell" id="top">
-
-    <section class="explorer" aria-label="Android and iOS app portfolio">
-      <div class="platform-switch-wrap">
-        <div class="platform-switch" role="group" aria-label="Choose a platform" data-active="android">
-          <button class="platform-option is-active" type="button" data-platform-choice="android" aria-pressed="true">
-            <span class="platform-option-icon android-option-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M7.1 8.2 5.7 5.8M16.9 8.2l1.4-2.4M4.2 10.2h15.6v7.1c0 .9-.7 1.6-1.6 1.6H5.8c-.9 0-1.6-.7-1.6-1.6v-7.1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8 13.2v2.2m8-2.2v2.2M2.8 11.4v4m18.4-4v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            </span>
-            <span>Android</span>
-          </button>
-          <button class="platform-option" type="button" data-platform-choice="ios" aria-pressed="false">
-            <span class="platform-option-icon ios-option-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.7 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.6-1.7-3.2-1.7-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.8-1.4 0-2.8.9-3.5 2.2-1.5 2.7-.4 6.6 1 8.8.7 1.1 1.5 2.3 2.6 2.3 1 0 1.4-.7 2.7-.7s1.7.7 2.8.7c1.1 0 1.8-1 2.5-2.1.8-1.2 1.1-2.4 1.1-2.4s-2-.8-2-3.9ZM14.5 6.5c.6-.8 1-1.8.9-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2-.5 2.8-1.3Z"/></svg>
-            </span>
-            <span>iOS</span>
-          </button>
-          <span class="platform-switch-thumb" aria-hidden="true"></span>
-        </div>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .297a12 12 0 0 0-3.795 23.388c.6.113.82-.258.82-.577v-2.235c-3.338.726-4.043-1.416-4.043-1.416-.546-1.386-1.333-1.755-1.333-1.755-1.09-.745.082-.73.082-.73 1.205.084 1.838 1.237 1.838 1.237 1.07 1.833 2.809 1.303 3.495.997.107-.776.418-1.305.762-1.605-2.665-.303-5.467-1.333-5.467-5.934 0-1.31.468-2.381 1.235-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.323 3.301 1.23a11.51 11.51 0 0 1 6.01 0c2.29-1.553 3.296-1.23 3.296-1.23.654 1.652.244 2.873.12 3.176.77.84 1.234 1.911 1.234 3.221 0 4.612-2.807 5.625-5.48 5.923.43.372.813 1.102.813 2.222v3.296c0 .32.216.695.825.577A12 12 0 0 0 12 .297Z"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M1 8h4.6v15H1zm2.3-7a2.7 2.7 0 1 1 0 5.4 2.7 2.7 0 0 1 0-5.4ZM9 8h4.4v2h.06c.61-1.17 2.11-2.4 4.35-2.4 4.65 0 5.5 3.06 5.5 7.04V23h-4.59v-7.38c0-1.76-.03-4.04-2.46-4.04-2.47 0-2.85 1.92-2.85 3.92V23H9Z"/></symbol>
+    <symbol id="wifi" viewBox="0 0 24 24"><path d="M2 8a15.7 15.7 0 0 1 20 0M5.7 12a10 10 0 0 1 12.6 0M9.4 16a4.4 4.4 0 0 1 5.2 0" stroke-width="2.65"/><circle cx="12" cy="19" r=".75" fill="currentColor"/></symbol>
+    <symbol id="tools" viewBox="0 0 24 24"><rect x="2" y="6.5" width="20" height="14.5" rx="3"/><path d="M8.2 6.4V5a2 2 0 0 1 2-2h3.6a2 2 0 0 1 2 2v1.4M2 12l8 1.6m12-1.6-8 1.6M10 12h4v3h-4Z"/></symbol>
+    <symbol id="fold" viewBox="0 0 24 24"><rect x="1.6" y="3.5" width="20.8" height="17" rx="3"/><path d="M12 4v16m-7-5 3-3-3-3m14 6-3-3 3-3"/></symbol>
+    <symbol id="open" viewBox="0 0 24 24"><rect x="1.6" y="3.5" width="20.8" height="17" rx="3"/><path d="M12 4v16m-4-5-3-3 3-3m8 6 3-3-3-3"/></symbol>
+  </svg>
+  <main class="showcase" id="device-stage" data-platform="android" data-wallpaper="wings">
+    <header class="controls">
+      <div class="device-label">
+        <strong id="model">Galaxy Z Fold8</strong>
+        <span id="version">One UI 9 · Android 17</span>
       </div>
+      <div class="platform-switch" role="group" aria-label="Choose a platform">
+        <button data-platform-choice="android" aria-pressed="true">
+          <svg viewBox="0 0 32 26" aria-hidden="true" fill="currentColor"><path d="m2 20 28 0a14.1 14.1 0 0 0-6.3-10.8l2.5-4.4a.68.68 0 1 0-1.2-.66l-2.5 4.4a15.2 15.2 0 0 0-13 0L7 4.14a.68.68 0 1 0-1.2.66l2.5 4.4A14.1 14.1 0 0 0 2 20ZM9.5 15.5a1.28 1.28 0 1 1 0-2.56 1.28 1.28 0 1 1 0 2.56Zm13 0a1.28 1.28 0 1 1 0-2.56 1.28 1.28 0 1 1 0 2.56Z" fill-rule="evenodd"/></svg>
+          Android
+        </button>
+        <button data-platform-choice="ios" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.05 12.54c-.03-2.77 2.27-4.12 2.38-4.18a5.13 5.13 0 0 0-4.04-2.19c-1.71-.18-3.35 1.02-4.22 1.02-.88 0-2.22-1-3.66-.97a5.4 5.4 0 0 0-4.56 2.77c-1.96 3.4-.5 8.42 1.39 11.16.93 1.34 2.04 2.84 3.48 2.78 1.4-.05 1.93-.9 3.63-.9s2.18.9 3.66.87c1.52-.03 2.47-1.35 3.39-2.7a11.65 11.65 0 0 0 1.54-3.16c-.03-.01-2.96-1.14-2.99-4.5ZM14.32 4.39A4.94 4.94 0 0 0 15.5.81a5.04 5.04 0 0 0-3.3 1.7 4.68 4.68 0 0 0-1.21 3.46 4.2 4.2 0 0 0 3.33-1.58Z"/></svg>
+          iOS
+        </button>
+      </div>
+      <div class="control-actions">
+        <button id="wallpaper" class="round" aria-label="Change wallpaper" title="Change wallpaper">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.5"/><path d="m20.8 15.3-4.6-4.6a1.9 1.9 0 0 0-2.7 0L4.3 20"/></svg>
+        </button>
+        <button id="posture"><svg class="icon" aria-hidden="true"><use href="#fold"/></svg><span>Fold</span></button>
+      </div>
+    </header>
 
-      <div class="device-stage" id="device-stage" data-platform="android">
-        <div class="device-shell">
-          <span class="device-side-button device-side-button-one" aria-hidden="true"></span>
-          <span class="device-side-button device-side-button-two" aria-hidden="true"></span>
-          <span class="device-side-button device-side-button-three" aria-hidden="true"></span>
-          <span class="device-side-button device-side-button-four" aria-hidden="true"></span>
-          <div class="device-screen">
-            <div class="device-wallpaper-orb orb-one" aria-hidden="true"></div>
-            <div class="device-wallpaper-orb orb-two" aria-hidden="true"></div>
-            <div class="device-wallpaper-orb orb-three" aria-hidden="true"></div>
-
-            <div class="device-camera" aria-hidden="true"></div>
-            <div class="device-fold-crease" aria-hidden="true"></div>
-
-            <div class="android-statusbar platform-statusbar">
-              <span class="status-time" id="android-clock">9:41</span>
-              <span class="status-right">
-                <span class="status-network">5G</span>
-                <svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 4.6C6.2.1 13.8.1 19 4.6L10 13 1 4.6Z" fill="currentColor" opacity=".95"/></svg>
-                <span class="battery"><i></i></span>
-              </span>
-            </div>
-
-            <div class="ios-statusbar platform-statusbar" aria-hidden="true">
-              <span class="status-time" id="ios-clock">9:41</span>
-              <span class="status-right">
-                <svg viewBox="0 0 20 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 5.2a11 11 0 0 1 16 0"/><path d="M5 8.6a6.6 6.6 0 0 1 10 0"/><circle cx="10" cy="12.2" r="1.3" fill="currentColor" stroke="none"/></svg>
-              </span>
-            </div>
-
-            <div class="device-screen-content">
-              <div class="android-widgets platform-widgets" aria-label="Android home screen widgets">
-                <div class="android-info-widget profile-widget">
-                  <h1 class="profile-name">Dean Vernon Alvero</h1>
-                  <p class="profile-role">Software Engineer</p>
-                  <p class="profile-location"><span class="location-mark" aria-hidden="true"></span>Toronto, Canada</p>
-                  <a class="profile-connect" href="https://www.linkedin.com/in/deanalvero" target="_blank" rel="noreferrer">Let’s connect <span aria-hidden="true">↗</span></a>
-                </div>
-                <div class="android-clock-widget">
-                  <span class="widget-kicker" id="android-date">MONDAY, DECEMBER 7</span>
-                  <strong class="android-widget-time">9:41</strong>
-                  <span class="widget-caption">Good afternoon, Dean</span>
-                </div>
-                <div class="android-info-widget skill-widget">
-                  <span class="widget-kicker">Android toolkit</span>
-                  <strong>Kotlin · Java</strong>
-                  <span class="widget-caption">Jetpack Compose · MVVM · Coroutines · Flows · Gradle · Kotlin Multiplatform · Compose Multiplatform</span>
-                </div>
-              </div>
-
-              <div class="ios-widgets platform-widgets" aria-label="iOS home screen widgets">
-                <div class="ios-info-widget liquid-glass profile-widget">
-                  <h1 class="profile-name">Dean Vernon Alvero</h1>
-                  <p class="profile-role">Software Engineer</p>
-                  <p class="profile-location"><span class="location-mark" aria-hidden="true"></span>Toronto, Canada</p>
-                  <a class="profile-connect" href="https://www.linkedin.com/in/deanalvero" target="_blank" rel="noreferrer">Let’s connect <span aria-hidden="true">↗</span></a>
-                </div>
-                <div class="ios-date-widget liquid-glass">
-                  <span class="ios-widget-day" id="ios-weekday">MONDAY</span>
-                  <strong id="ios-day-number">7</strong>
-                  <span id="ios-month-year">DECEMBER 2026</span>
-                </div>
-                <div class="ios-info-widget liquid-glass skill-widget">
-                  <span class="ios-widget-kicker">iOS toolkit</span>
-                  <strong>Swift · Objective-C</strong>
-                  <span>SwiftUI · MVVM · Kotlin Multiplatform · Compose Multiplatform</span>
-                </div>
-              </div>
-
-              <div class="home-app-area" id="app-grid-panel">
-                <div class="home-app-heading">
-                  <span id="screen-heading">Your apps</span>
-                  <span class="app-count" id="device-app-count">9 apps</span>
-                </div>
-                <div class="app-grid" id="platform-app-grid" aria-label="Android-compatible projects"></div>
-                <p class="screen-hint">Tap an app to explore <span aria-hidden="true">↗</span></p>
-              </div>
-              <div class="app-detail-panel" id="app-detail-panel" hidden></div>
-              <nav class="ios-dock liquid-glass" aria-label="Dock">
-                <a href="https://github.com/deanalvero" target="_blank" rel="noreferrer" aria-label="GitHub profile">GH</a>
-                <a href="https://www.linkedin.com/in/deanalvero" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">in</a>
-              </nav>
-              <div class="android-search" aria-hidden="true"><b>G</b><span>Search apps and the web</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg></i></div>
-            </div>
-            <div class="device-home-indicator" aria-hidden="true"></div>
+    <section class="device-shell" aria-label="Galaxy Z Fold8 portfolio">
+      <span class="hardware volume" aria-hidden="true"></span>
+      <span class="hardware volume-down" aria-hidden="true"></span>
+      <span class="hardware power" aria-hidden="true"></span>
+      <span class="hardware action" aria-hidden="true"></span>
+      <div class="bezel">
+        <i class="hinge" aria-hidden="true"></i>
+        <div class="device-screen">
+          <div class="wallpaper" aria-hidden="true"></div>
+          <div class="camera" aria-hidden="true"></div>
+          <div class="crease" aria-hidden="true"></div>
+          <div class="status" aria-hidden="true">
+            <span id="status-time"></span>
+            <span class="signals">
+              <svg class="icon" viewBox="0 0 24 24"><use href="#wifi"/></svg>
+              <svg class="cell" viewBox="0 0 18 16" fill="currentColor"><rect x="0" y="11" width="3" height="5" rx="1"/><rect x="4.7" y="8" width="3" height="8" rx="1"/><rect x="9.4" y="4.5" width="3" height="11.5" rx="1"/><rect x="14.1" width="3" height="16" rx="1"/></svg>
+              <span class="battery">86</span>
+            </span>
           </div>
+          <div class="home">
+            <section class="profile widget">
+              <img src="assets/profile.jpg" width="160" height="160" alt="" class="portrait" />
+              <div class="identity">
+                <h1>Dean Vernon Alvero</h1>
+                <p class="role">Software Engineer</p>
+                <p class="location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Toronto, Canada</p>
+              </div>
+              <a class="connect" href="https://www.linkedin.com/in/deanalvero" target="_blank" rel="noopener noreferrer">Let’s connect <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            </section>
+            <section class="clock widget" aria-label="Toronto time">
+              <div class="skyline" aria-hidden="true"></div>
+              <div class="clock-copy">
+                <p class="city"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Toronto</p>
+                <p class="clock-time"></p>
+                <p class="date"></p>
+              </div>
+            </section>
+            <div class="calendar widget">
+              <span class="day"></span>
+              <strong class="number"></strong>
+              <span class="month"></span>
+            </div>
+            <button class="toolkit widget" data-tools>
+              <span><svg class="icon" aria-hidden="true"><use href="#tools"/></svg>iOS toolkit</span>
+              <strong>Swift · Objective-C</strong>
+              <span>SwiftUI · MVVM · Kotlin Multiplatform · Compose Multiplatform</span>
+            </button>
+            <div class="app-grid" id="platform-app-grid" role="group" aria-label="Android projects"></div>
+            <div class="bottom">
+              <button class="finder" aria-label="Search projects" title="Search projects">
+                <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+                <span>Search projects</span>
+              </button>
+              <nav class="dock" aria-label="Shortcuts">
+                <a class="shortcut github" href="https://github.com/deanalvero" aria-label="GitHub profile" title="GitHub profile" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
+                <a class="shortcut linkedin" href="https://www.linkedin.com/in/deanalvero" aria-label="LinkedIn profile" title="LinkedIn profile" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg></a>
+                <button class="shortcut skills" data-tools aria-label="Developer toolkit" title="Developer toolkit"><svg class="icon" aria-hidden="true"><use href="#tools"/></svg></button>
+              </nav>
+            </div>
+          </div>
+          <div class="overlay" hidden>
+            <section class="sheet" role="region" aria-labelledby="sheet-title">
+              <div class="sheet-controls">
+                <button class="return"><svg class="icon" aria-hidden="true"><use href="#back"/></svg>Results</button>
+                <button class="dismiss round" aria-label="Close and return home"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+              </div>
+              <div class="sheet-content"></div>
+            </section>
+          </div>
+          <div class="gesture" aria-hidden="true"></div>
         </div>
-        <div class="device-stage-glow" aria-hidden="true"></div>
       </div>
-      <p class="device-footnote">Select a platform, then open any app to explore the project.</p>
     </section>
-
-    <footer class="page-footer">
+    <footer>
       <span>© <span id="year"></span> Dean Vernon Alvero</span>
-      <a href="https://github.com/deanalvero" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <p id="hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 10a5 5 0 1 1 7.6-4.8M9.5 13.7V6.4a1.5 1.5 0 1 1 3 0v5L17 12c2.3.3 3.3 1.7 3.1 3.8L19 22h-9l-5-6.3c-1.3-1.6.7-3.6 2.4-2.5l2.1 1.5Z"/></svg><span>Tap an app to explore a project</span></p>
+      <a href="https://github.com/deanalvero" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
     </footer>
+    <div class="sr-only" role="status" id="announcement"></div>
   </main>
 </body>
 </html>
