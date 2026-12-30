@@ -28,6 +28,8 @@
     <symbol id="tools" viewBox="0 0 24 24"><rect x="2" y="6.5" width="20" height="14.5" rx="3"/><path d="M8.2 6.4V5a2 2 0 0 1 2-2h3.6a2 2 0 0 1 2 2v1.4M2 12l8 1.6m12-1.6-8 1.6M10 12h4v3h-4Z"/></symbol>
     <symbol id="fold" viewBox="0 0 24 24"><rect x="1.6" y="3.5" width="20.8" height="17" rx="3"/><path d="M12 4v16m-7-5 3-3-3-3m14 6-3-3 3-3"/></symbol>
     <symbol id="open" viewBox="0 0 24 24"><rect x="1.6" y="3.5" width="20.8" height="17" rx="3"/><path d="M12 4v16m-4-5-3-3 3-3m8 6 3-3-3-3"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M7.15 4.64c-.86-.52-1.95.1-1.95 1.1v12.52c0 1 .1 1.62 1.95 1.1l10.35-6.26c.8-.48.8-1.72 0-2.2Z"/></symbol>
+    <symbol id="appstore" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M17.05 12.54c-.03-2.77 2.27-4.12 2.38-4.18a5.13 5.13 0 0 0-4.04-2.19c-1.71-.18-3.35 1.02-4.22 1.02-.88 0-2.22-1-3.66-.97a5.4 5.4 0 0 0-4.56 2.77c-1.96 3.4-.5 8.42 1.39 11.16.93 1.34 2.04 2.84 3.48 2.78 1.4-.05 1.93-.9 3.63-.9s2.18.9 3.66.87c1.52-.03 2.47-1.35 3.39-2.7a11.65 11.65 0 0 0 1.54-3.16c-.03-.01-2.96-1.14-2.99-4.5ZM14.32 4.39A4.94 4.94 0 0 0 15.5.81a5.04 5.04 0 0 0-3.3 1.7 4.68 4.68 0 0 0-1.21 3.46 4.2 4.2 0 0 0 3.33-1.58Z"/></symbol>
   </svg>
   <main class="showcase" id="device-stage" data-platform="android" data-wallpaper="wings">
     <header class="controls">
@@ -109,6 +111,7 @@
               <nav class="dock" aria-label="Shortcuts">
                 <a class="shortcut github" href="https://github.com/deanalvero" aria-label="GitHub profile" title="GitHub profile" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
                 <a class="shortcut linkedin" href="https://www.linkedin.com/in/deanalvero" aria-label="LinkedIn profile" title="LinkedIn profile" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg></a>
+                <a class="shortcut store play" id="store-link" href="https://play.google.com/store/apps/developer?id=Dean+Vernon+Alvero" aria-label="Google Play developer page" title="Google Play" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></a>
                 <button class="shortcut skills" data-tools aria-label="Developer toolkit" title="Developer toolkit"><svg class="icon" aria-hidden="true"><use href="#tools"/></svg></button>
               </nav>
             </div>
@@ -129,7 +132,11 @@
     <footer>
       <span>© <span id="year"></span> Dean Vernon Alvero</span>
       <p id="hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 10a5 5 0 1 1 7.6-4.8M9.5 13.7V6.4a1.5 1.5 0 1 1 3 0v5L17 12c2.3.3 3.3 1.7 3.1 3.8L19 22h-9l-5-6.3c-1.3-1.6.7-3.6 2.4-2.5l2.1 1.5Z"/></svg><span>Tap an app to explore a project</span></p>
-      <a href="https://github.com/deanalvero" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <nav class="profiles" aria-label="Profiles">
+        <a href="https://play.google.com/store/apps/developer?id=Dean+Vernon+Alvero" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Google Play <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://apps.apple.com/us/developer/dean-vernon-alvero/id1104305285" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#appstore"/></svg>App Store <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://github.com/deanalvero" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </nav>
     </footer>
     <div class="sr-only" role="status" id="announcement"></div>
   </main>

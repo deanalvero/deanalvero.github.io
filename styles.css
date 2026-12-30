@@ -129,6 +129,8 @@ footer p, footer a { display: flex; align-items: center; gap: 8px; color: #b6bdd
 footer p .icon { color: var(--accent); width: 17px; height: 17px; stroke-width: 1.6 }
 footer a { justify-self: end; font-weight: 550 }
 footer a .icon:last-child { width: 13px; height: 13px; margin-left: -4px }
+.profiles { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 16px; justify-self: end }
+.profiles a { justify-self: auto }
 
 /* Machined rails, antenna gaps, paired hinge caps and black display mask. */
 .device-shell {
@@ -307,10 +309,11 @@ footer a .icon:last-child { width: 13px; height: 13px; margin-left: -4px }
 .home {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: 19cqw auto 8cqw;
-  align-items: center;
+  grid-template-rows: 19cqw minmax(0, 1fr) 8cqw;
+  align-items: stretch;
   gap: 0 7.8cqw;
   padding: 7.1cqw 4.35cqw 4.4cqw;
+  min-height: 0;
 }
 .widget {
   position: relative;
@@ -367,8 +370,21 @@ footer a .icon:last-child { width: 13px; height: 13px; margin-left: -4px }
   grid-column: 1/-1;
   display: grid;
   grid-template-columns: repeat(5,minmax(0,1fr));
+  align-content: start;
   row-gap: 3.6cqw;
-  margin: 1.3cqw -.7cqw 0;
+  margin: 1.3cqw -.7cqw .6cqw;
+  min-height: 0;
+  padding-bottom: 1cqw;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff55 transparent;
+}
+.app-grid::-webkit-scrollbar { width: 4px }
+.app-grid::-webkit-scrollbar-thumb { background: #ffffff55; border-radius: 99px }
+.app-grid.more-below {
+  -webkit-mask-image: linear-gradient(#000 0 calc(100% - 16px), transparent);
+  mask-image: linear-gradient(#000 0 calc(100% - 16px), transparent);
 }
 .app-tile {
   display: flex;
@@ -398,12 +414,17 @@ footer a .icon:last-child { width: 13px; height: 13px; margin-left: -4px }
   padding-inline: .35cqw;
   max-width: 16.5cqw;
   min-height: 2.36em;
+  max-height: 2.36em;
   font-size: max(11px, 1.64cqw);
   font-weight: 510;
   letter-spacing: -.012em;
   line-height: 1.18;
   overflow-wrap: anywhere;
   text-wrap: balance;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   text-shadow: 0 1px 3px #010422ed, 0 0 8px #010833b5;
 }
 .bottom, .dock, .finder { display: flex; justify-content: center; align-items: center }
@@ -432,6 +453,9 @@ footer a .icon:last-child { width: 13px; height: 13px; margin-left: -4px }
 .linkedin { background: linear-gradient(#279eff,#0051bc) }
 .skills { background: linear-gradient(140deg, #7b91ff, #6745de 74%, #4f36d7) }
 .skills .icon { stroke-width: 1.9 }
+.play { color: #fff; background: linear-gradient(145deg, #6af3ad, #14b56e 58%, #087a56) }
+.appstore { color: #fff; background: linear-gradient(160deg, #8fd4ff, #0a84ff 54%, #0040dd) }
+.play .icon, .appstore .icon { width: 66%; height: 66%; stroke: none }
 
 /* Duo landscape. The status ring, side dock and search stay on the outer edge. */
 [data-platform="ios"] {
@@ -618,7 +642,7 @@ footer a .icon:last-child { width: 13px; height: 13px; margin-left: -4px }
 .compact .home {
   padding: 11.8cqw 3.85cqw 8cqw;
   grid-template-columns: minmax(0,1fr);
-  grid-template-rows: 32cqw auto 12.8cqw;
+  grid-template-rows: 32cqw minmax(0, 1fr) 12.8cqw;
 }
 .compact .clock, .compact[data-platform="ios"] :is(.toolkit,.calendar) { display: none !important }
 .compact .profile, .compact[data-platform="ios"] .profile {
@@ -657,16 +681,17 @@ footer a .icon:last-child { width: 13px; height: 13px; margin-left: -4px }
   letter-spacing: -.025em;
   line-height: 1.15;
 }
-.compact .finder { min-height: 11.5cqw; width: 41cqw; padding: 0 3.5cqw; font-size: 3.4cqw; gap: 1.95cqw }
-.compact .dock { gap: 3cqw }
-.compact .shortcut { width: 11.5cqw; height: 11.5cqw }
+.compact .bottom { gap: 2.2cqw }
+.compact .finder { min-height: 10.6cqw; width: 33cqw; padding: 0 2.4cqw; font-size: 3.05cqw; gap: 1.3cqw }
+.compact .dock { gap: 1.9cqw }
+.compact .shortcut { width: 10cqw; height: 10cqw; flex: none }
 .compact .gesture { height: .95cqw; bottom: 1.5cqw; width: 25%; left: 37.5% }
 .cover[data-platform="ios"] .camera { width: 6.3cqw; top: 4.4cqw; left: auto; right: 6.5cqw; transform: none }
 .compact[data-platform="ios"] .status { font-size: 3cqw; inset: 12.2cqw 4.2cqw auto auto; width: 11cqw; height: auto; gap: 1cqw }
 .compact[data-platform="ios"] .signals { width: 7.5cqw }
 .compact[data-platform="ios"] .home {
   grid-template-columns: minmax(0,1fr) 13cqw;
-  grid-template-rows: 32cqw auto;
+  grid-template-rows: 32cqw minmax(0, 1fr);
   padding: 8.4cqw 3.5cqw 6cqw 4.3cqw;
   column-gap: 4.5cqw;
 }
@@ -693,7 +718,7 @@ footer a .icon:last-child { width: 13px; height: 13px; margin-left: -4px }
 .portrait-open .hinge::before, .portrait-open .hinge::after { display: none }
 .portrait-open .hardware { inset: -.7cqw auto auto 21%; width: 10cqw; height: 1cqw }
 .portrait-open .power { left: 36%; width: 7cqw }
-.portrait-open .home { padding: 9cqw 4.2cqw 5.7cqw; grid-template-rows: 26cqw auto 11.5cqw }
+.portrait-open .home { padding: 9cqw 4.2cqw 5.7cqw; grid-template-rows: 26cqw minmax(0, 1fr) 11.5cqw }
 .portrait-open .profile { gap: 1cqw 3.6cqw; padding-left: 6.4cqw }
 .portrait-open .app-grid { margin-top: 1cqw; row-gap: 1.5cqw }
 .portrait-open .app-tile { gap: 1cqw }
@@ -701,7 +726,7 @@ footer a .icon:last-child { width: 13px; height: 13px; margin-left: -4px }
 .portrait-open[data-platform="ios"] .device-shell { width: 100%; aspect-ratio: 117.8/164.6; --corner: 8cqw }
 .portrait-open[data-platform="ios"] .status { inset: 3.9cqw 4cqw auto auto; flex-direction: row; width: auto; align-items: center; gap: 1.4cqw; height: auto }
 .portrait-open[data-platform="ios"] .signals { width: 5.8cqw }
-.portrait-open[data-platform="ios"] .home { padding: 12cqw 4.2cqw 5.8cqw; grid-template-columns: 1fr; grid-template-rows: 32cqw auto 17cqw }
+.portrait-open[data-platform="ios"] .home { padding: 12cqw 4.2cqw 5.8cqw; grid-template-columns: 1fr; grid-template-rows: 32cqw minmax(0, 1fr) 17cqw }
 .portrait-open[data-platform="ios"] .app-grid { grid-template-columns: repeat(4,minmax(0,1fr)); row-gap: 6cqw; margin: 0 -2cqw }
 .portrait-open[data-platform="ios"] .bottom { display: flex; justify-content: center; gap: 3cqw }
 .portrait-open[data-platform="ios"] .dock { flex-direction: row; padding: 2cqw 3cqw; gap: 4cqw }
@@ -731,7 +756,8 @@ footer a .icon:last-child { width: 13px; height: 13px; margin-left: -4px }
   #posture { padding-inline: 12px }
   footer { font-size: 11px }
   footer p { grid-row: 1; grid-column: 1/-1; justify-self: center; font-size: 12px }
-  footer>span { white-space: nowrap }
+  footer>span { grid-row: 2; grid-column: 1/-1; justify-self: center; white-space: nowrap }
+  .profiles { grid-row: 3; grid-column: 1/-1; justify-content: center; gap: 6px 12px }
 }
 @media(max-width:365px) {
   .device-label span { font-size: 11px }

@@ -66,6 +66,57 @@
       description: 'A tactical take on tic-tac-toe with movable, ranked pieces that can stack on top of one another, plus bot support for solo play. The game is playable on Android, iOS, desktop, and web.',
       tags: ['Kotlin', 'Compose Multiplatform', 'Game Logic', 'AI Opponent'], platforms: ['android', 'ios', 'web', 'desktop'],
       repo: 'https://github.com/deanalvero/tic-tac-toe-family', demo: 'https://deanalvero.github.io/tic-tac-toe-family/', icon: 'ttt'
+    },
+    {
+      id: 'bug-orchestra', name: 'Bug Orchestra: Marching Band', category: 'MARCHING BAND GAME',
+      description: 'A Snake-style auto battler. Lead a marching band of bugs around a tiny Earth, rescue new players onto the line, and choose the order that makes the whole band play.',
+      tags: ['Game', 'Snake', 'Auto Battler'], platforms: ['android', 'ios'],
+      playStore: 'https://play.google.com/store/apps/details?id=io.github.deanalvero.bugorchestra',
+      appStore: 'https://apps.apple.com/us/app/bug-orchestra-marching-band/id6850986585',
+      icon: 'bug-orchestra'
+    },
+    {
+      id: 'drivesafeto', name: 'DriveSafeTO: Road Test Sim', category: 'DRIVING SIMULATOR',
+      description: 'Practice the Ontario G2 and G road tests on Toronto streets, with examiner scoring, working mirrors, and routes through Downsview and Metro East. An independent simulator, not affiliated with DriveTest.',
+      tags: ['Driving', 'Simulation', 'Toronto'], platforms: ['android'],
+      playStore: 'https://play.google.com/store/apps/details?id=io.github.deanalvero.drivesafeto',
+      icon: 'drivesafe'
+    },
+    {
+      id: 'line-the-walls', name: 'Line the Walls', category: 'SPATIAL PUZZLE',
+      description: 'A room-scale puzzle. Stand among lettered dots on the walls, floor, and ceiling, then join each pair with a line that covers every open panel, including the ones behind you.',
+      tags: ['Puzzle', 'Spatial'], platforms: ['android', 'ios'],
+      playStore: 'https://play.google.com/store/apps/details?id=io.github.deanalvero.linethewalls',
+      appStore: 'https://apps.apple.com/us/app/line-the-walls/id6851379138',
+      icon: 'walls'
+    },
+    {
+      id: 'age-calculator', name: 'Age Calculator', category: 'ANDROID UTILITY',
+      description: 'Keeps a birthday list and shows each age in years, months, days, hours, and minutes, with countdowns, age differences, and milestone dates. Works offline.',
+      tags: ['Utility', 'Birthdays', 'Offline'], platforms: ['android'],
+      playStore: 'https://play.google.com/store/apps/details?id=com.lowbottgames.agecalculator',
+      icon: 'age'
+    },
+    {
+      id: 'philippine-constitution', name: 'Philippine Constitution', category: 'REFERENCE',
+      description: 'The 1987 Philippine Constitution for offline reading, with search, notes, and a quiz. The text follows the official edition proclaimed on February 11, 1987.',
+      tags: ['Reference', 'Offline', 'Philippines'], platforms: ['android'],
+      playStore: 'https://play.google.com/store/apps/details?id=com.lowbottgames.ph.constitution',
+      icon: 'constitution'
+    },
+    {
+      id: 'pricewise', name: 'Pricewise: Unit Price Compare', category: 'SHOPPING UTILITY',
+      description: 'Compares the price per unit of products you are choosing between, converting weight, volume, or count so the cheaper option is obvious before it goes in the basket.',
+      tags: ['Utility', 'Shopping', 'Unit Price'], platforms: ['android'],
+      playStore: 'https://play.google.com/store/apps/details?id=com.lowbottgames.pricewise',
+      icon: 'pricewise'
+    },
+    {
+      id: 'tide-spell', name: 'Tide Spell', category: 'WORD PUZZLE',
+      description: 'Guess a five-letter word in seven tries, except the word drifts into a different real word while you play. Track the changes and catch it before it settles.',
+      tags: ['Puzzle', 'Word Game'], platforms: ['ios'],
+      appStore: 'https://apps.apple.com/us/app/tide-spell/id6850455136',
+      icon: 'tide'
     }
   ];
 
@@ -88,7 +139,9 @@
       tags: useIOSVariant && project.iosTags ? project.iosTags : project.tags,
       platforms: useIOSVariant && project.iosPlatforms ? project.iosPlatforms : project.platforms,
       repo: useIOSVariant && Object.prototype.hasOwnProperty.call(project, 'iosRepo') ? project.iosRepo : project.repo,
-      demo: useIOSVariant && Object.prototype.hasOwnProperty.call(project, 'iosDemo') ? project.iosDemo : project.demo
+      demo: useIOSVariant && Object.prototype.hasOwnProperty.call(project, 'iosDemo') ? project.iosDemo : project.demo,
+      store: useIOSVariant ? project.appStore : project.playStore,
+      storeLabel: useIOSVariant ? 'App Store' : 'Google Play'
     };
   }
 
@@ -201,7 +254,8 @@
     const support = makeNode('p', 'support');
     support.append(makeNode('strong', '', 'Platforms'), info.platforms.map(id => platformLabels[id]).join(' · '));
     const links = makeNode('div', 'links');
-    addLink(links, info.repo, 'View repository', true);
+    addLink(links, info.store, info.storeLabel, true);
+    addLink(links, info.repo, 'View repository', !info.store);
     addLink(links, info.demo, 'Live demo', false);
     content.append(support, links);
     heading.focus({ preventScroll: true });
@@ -271,6 +325,11 @@
     });
   }
 
+  function syncGridFade() {
+    const leftover = grid.scrollHeight - grid.clientHeight - grid.scrollTop;
+    grid.classList.toggle('more-below', leftover > 12);
+  }
+
   function updatePosture() {
     const compact = folded || narrow;
     stage.classList.toggle('compact', compact);
@@ -280,6 +339,7 @@
     posture.querySelector('use').setAttribute('href', folded ? '#open' : '#fold');
     posture.title = folded ? 'Show inner display' : 'Show cover display';
     shell.setAttribute('aria-label', devices[activePlatform].model + (folded ? ' cover display' : ' inner display'));
+    syncGridFade();
   }
 
   function renderPlatform(platform) {
@@ -303,6 +363,16 @@
       tile.addEventListener('click', () => showDetails(project, tile));
       grid.append(tile);
     });
+    const storeLink = $('#store-link');
+    const onIOS = platform === 'ios';
+    storeLink.href = onIOS
+      ? 'https://apps.apple.com/us/developer/dean-vernon-alvero/id1104305285'
+      : 'https://play.google.com/store/apps/developer?id=Dean+Vernon+Alvero';
+    storeLink.title = onIOS ? 'App Store' : 'Google Play';
+    storeLink.setAttribute('aria-label', (onIOS ? 'App Store' : 'Google Play') + ' developer page');
+    storeLink.querySelector('use').setAttribute('href', onIOS ? '#appstore' : '#play');
+    storeLink.classList.toggle('appstore', onIOS);
+    storeLink.classList.toggle('play', !onIOS);
     updatePosture();
     $('#announcement').textContent = device.model + ', ' + projects.length + ' projects';
   }
@@ -353,7 +423,11 @@
     updatePosture();
   }
 
-  window.addEventListener('resize', syncViewport);
+  grid.addEventListener('scroll', syncGridFade, { passive: true });
+  window.addEventListener('resize', () => {
+    syncViewport();
+    syncGridFade();
+  });
   $('.finder').addEventListener('click', () => showSearch());
   document.querySelectorAll('[data-tools]').forEach(button => button.addEventListener('click', () => showToolkit(button)));
   $('.dismiss').addEventListener('click', () => closeSheet());
